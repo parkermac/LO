@@ -57,6 +57,7 @@ LOd=/gscratch/macc/kmhewett/LO/driver
 00 21 * * * source ~/.bashrc; python3 $LOd/get_wrf.py < /dev/null > $LOd/wrf.log
 10 21 * * * source ~/.bashrc; python3 $LOd/get_wrf.py < /dev/null > $LOd/wrf.log
 20 21 * * * source ~/.bashrc; python3 $LOd/get_wrf.py < /dev/null > $LOd/wrf.log
+
 # and archive if needed
 30 21 * * * source ~/.bashrc; $LOd/wrf_to_kopah.sh
 
