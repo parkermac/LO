@@ -17,7 +17,11 @@
 
 #SBATCH --cpus-per-task=10
 
-source /gscratch/macc/parker/miniconda3/etc/profile.d/conda.sh
+#SBATCH --exclusive
+
+CURRENT_USER=$(whoami)
+
+source /gscratch/macc/$CURRENT_USER/miniconda3/etc/profile.d/conda.sh
 
 conda activate loenv
 
@@ -27,6 +31,6 @@ export MKL_NUM_THREADS=$SLURM_CPUS_PER_TASK      # For Intel MKL
 export VECLIB_MAXIMUM_THREADS=$SLURM_CPUS_PER_TASK
 export NUMEXPR_NUM_THREADS=$SLURM_CPUS_PER_TASK
 
-LOd=/gscratch/macc/parker/LO/driver
+LOd=/gscratch/macc/$CURRENT_USER/LO/driver
 
 python3 $LOd/driver_post2.py -gtx wgh2_t2_xn11b -ro 0 -r forecast < /dev/null > $LOd/post_K2.log
